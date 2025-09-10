@@ -21,6 +21,7 @@ export const CreateEventBody = z.object({
   is_vote: z.literal(false),
   is_event: z.literal(true),
 })
+
 export const UpdateEventBody = z.object({
   date: isoDate,
   time_start: isoTime,
@@ -38,6 +39,7 @@ export const AddPlaceBody = z.object({
   event_name: z.literal(""),
   is_event: z.literal(false),
 })
+
 export const UpdatePlaceBody = z.object({
   date: isoDate,
   time_start: isoTime,
@@ -57,6 +59,7 @@ export const InitVotingBodyPlaces = z.object({
   is_vote: z.literal(true),
   is_event: z.literal(false),
 })
+
 export const InitVotingBodyEvents = z.object({
   place_id: z.literal(0),
   trip_id: z.number().int().positive(),
@@ -111,12 +114,14 @@ export const PlaceVotingItem = z.object({
   is_voted: z.boolean(),
   is_most_voted: z.boolean(),
 })
+
 export const PlacesVotingResponse = z.object({
   date: z.string(),
   time_start: z.string(),
   time_end: z.string(),
   places_voting: z.array(PlaceVotingItem),
 })
+
 export const EventVotingResponse = z.object({
   date: z.string(),
   time_start: z.string(),

@@ -70,6 +70,7 @@ export const PlaceController = {
       next(err)
     }
   },
+  
   update: async (req:any,res:any,next:any) => {
     try {
       const { pit_id } = req.params
