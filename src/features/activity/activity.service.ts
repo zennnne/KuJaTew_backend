@@ -8,14 +8,17 @@ export const ActivityService = {
   },
   remove:(pit_id:number)=>ActivityRepo.remove(pit_id),
 }
+
 export const EventService = {
   create:(trip_id:number,dto:any)=>EventRepo.create(trip_id,dto),
   update:(pit_id:number,dto:any)=>EventRepo.update(pit_id,dto),
 }
+
 export const PlaceService = {
   add:(trip_id:number,dto:any)=>PlaceRepo.add(trip_id,dto),
   update:(pit_id:number,dto:any)=>PlaceRepo.update(pit_id,dto),
 }
+
 export const VoteService = {
   async list(trip_id:number,pit_id:number){
     const res=await VoteRepo.list(trip_id,pit_id)

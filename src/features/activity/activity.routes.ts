@@ -1,9 +1,25 @@
-import { Router } from "express";
-import * as controller from "./bookmarks.controller";
+import express from "express"
+import { ActivityController, EventController, PlaceController, VoteController } from "../controllers/activity.controller"
 
-const router = Router();
+export const activityRouter = express.Router({ mergeParams:true })
 
-router.post("/", controller.add_place_bookmark);      // POST /api/bookmarks { place_id }
-router.delete("/", controller.remove_place_bookmark); // DELETE /api/bookmarks { place_id }
+// Activities
+activityRouter.get("/:date", ActivityController.list)
+activityRouter.delete("/:pit_id", ActivityController.remove)
 
-export default router;
+// Events
+activityRouter.post("/events", EventController.create)
+activityRouter.patch("/:pit_id/events", EventController.update)
+
+// Places
+activityRouter.post("/places", PlaceController.add)
+activityRouter.patch("/:pit_id/places", PlaceController.update)
+
+// Voting
+activityRouter.get("/:pit_id/votes", VoteController.list)
+activityRouter.post("/votes/:type", VoteController.postInit)
+activityRouter.post("/:pit_id/votes/:place_id", VoteController.voteByPlace)
+activityRouter.post("/:pit_id/votes/:type/end", VoteController.voteTypeEnd)
+activityRouter.post("/:pit_id/voted/:type", VoteController.votedType)
+activityRouter.patch("/:pit_id/votes", VoteController.patchVote)
+activityRouter.delete("/:pit_id/votes", VoteController.unvote)
