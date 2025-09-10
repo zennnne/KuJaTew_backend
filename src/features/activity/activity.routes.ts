@@ -1,5 +1,5 @@
 import express from "express"
-import { ActivityController, EventController, PlaceController, VoteController } from "../controllers/activity.controller"
+import { ActivityController, EventController, PlaceController, VoteController } from "./activity.controller"
 
 export const activityRouter = express.Router({ mergeParams:true })
 

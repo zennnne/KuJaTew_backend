@@ -1,5 +1,5 @@
-import { ActivityService, EventService, PlaceService, VoteService } from "../services/activity.service"
-import * as S from "../schemas/activity.schemas"
+import { ActivityService, EventService, PlaceService, VoteService } from "./activity.service"
+import * as S from "./activity.schema"
 import { ZodError } from "zod"
 
 // -------- Activities --------

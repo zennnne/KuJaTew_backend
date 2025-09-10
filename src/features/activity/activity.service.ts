@@ -1,5 +1,5 @@
-import { ActivityRepo, EventRepo, PlaceRepo, VoteRepo } from "../repos/activity.repo"
-import { ActivitiesResponse, PlacesVotingResponse, EventVotingResponse } from "../schemas/activity.schemas"
+import { ActivityRepo, EventRepo, PlaceRepo, VoteRepo } from "./activity.repo"
+import { ActivitiesResponse, PlacesVotingResponse, EventVotingResponse } from "./activity.schema"
 
 export const ActivityService = {
   async list(trip_id:number,date:string){
